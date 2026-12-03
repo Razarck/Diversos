@@ -1,32 +1,33 @@
-def get_next_prime (dividend,divisor):
-    next_prime = divisor + 1
-    while dividend % next_prime != 0:
-        cont = 0    
-        for i in range(1, next_prime + 1):
-            if next_prime % i == 0:
-                cont += 1
-        if cont < 3:
-            return next_prime
-        next_prime += 1
-    return next_prime    
+def is_prime(num:int) -> bool:
+    cont = 0    
+    for i in range(1, num + 1):
+        if num % i == 0:
+            cont += 1
+    if cont < 3:
+        return True
+    return False
 
-def division (number):
-    factors = []
-    dividend = number
-    divisor = 2
-    while dividend > 1: #1
-        while dividend % divisor != 0:
-            divisor =  get_next_prime(dividend, divisor)
-        dividend /= divisor
-        factors.append(divisor)
-    return factors
+def all_primes(num : int) -> list[int]:
+    primes = []
+    for i in range(1,num+1):
+        if is_prime(i):
+            primes.append(i)
+    return primes        
+
 
 def main():
-    number = int(input("Number: "))
-    factors = division(number)
-    if len(factors) == 1:
-        print(factors[0], " is a prime number")
-    else:
-        print("Factors of the number ", number,": ", str(factors)[1:-1] )
+    
+    try:
+        num = int(input("Please, insert a number: "))
+        if num < 0:
+            num *= -1
+        primes = all_primes(num)    
+        text = f'Prime numbers up to {num}:\n'
+        for item in primes:
+            text += str(item) + ", "
+        print(text[:-2])    
+   
+    except ValueError:
+        print("The value entered is not valid")
 
 main()
