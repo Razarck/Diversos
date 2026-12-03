@@ -17,3 +17,5 @@
 6- Reduzir fração ao menor termo
 
 7- Jogo da forca duelo
+
+8- Calculadora
